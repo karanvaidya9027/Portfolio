@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@source "../components/**/*.tsx";
+@source "../components/**/*.ts";
+@source "../app/**/*.tsx";
+@source "../app/**/*.ts";
+
+/* ===== Ocean Breeze Theme Tokens ===== */
+@theme {
+  --color-background: #F0F9FF;
+  --color-surface: #FFFFFF;
+  --color-primary: #0369A1;
+  --color-primary-dark: #024B73;
+  --color-primary-light: #E0F2FE;
+  --color-secondary: #38BDF8;
+  --color-accent: #F59E0B;
+  --color-text: #0C2A3F;
+  --color-border: #BAE6FD;
+  --color-muted-text: #4B6A80;
+
+  --font-heading: var(--font-heading-sans), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-body-sans), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ocean-background: #F0F9FF;
+  --ocean-surface: #FFFFFF;
+  --ocean-primary: #0369A1;
+  --ocean-primary-dark: #024B73;
+  --ocean-primary-light: #E0F2FE;
+  --ocean-secondary: #38BDF8;
+  --ocean-accent: #F59E0B;
+  --ocean-text: #0C2A3F;
+  --ocean-border: #BAE6FD;
+  --ocean-muted-text: #4B6A80;
+
+  --ocean-primary-rgb: 3, 105, 161;
+  --ocean-secondary-rgb: 56, 189, 248;
+  --ocean-accent-rgb: 245, 158, 11;
+}
+
+/* ===== Base Styles ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== Faint Dotted Background Texture ===== */
+.bg-ocean-dots {
+  background-image: radial-gradient(
+    rgba(var(--ocean-primary-rgb), 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: rgba(var(--ocean-secondary-rgb), 0.25);
+  color: var(--color-text);
+}
+
+/* ===== Ocean Card Surface ===== */
+.ocean-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -10px rgba(var(--ocean-primary-rgb), 0.15);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ocean-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-secondary);
+  box-shadow: 0 20px 40px -12px rgba(var(--ocean-primary-rgb), 0.22);
+}
+
+/* ===== Gradient Text ===== */
+.ocean-gradient-text {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Navbar Glassmorphism ===== */
+.nav-ocean {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ===== Button Styles ===== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  padding: 12px 28px;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+  font-size: 15px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: scale(1.03);
+  box-shadow: 0 12px 26px -6px rgba(var(--ocean-primary-rgb), 0.32),
+              0 0 0 4px rgba(var(--ocean-accent-rgb), 0.26);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  padding: 12px 28px;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+  font-size: 15px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-light);
+  transform: scale(1.03);
+  box-shadow: 0 10px 22px -8px rgba(var(--ocean-primary-rgb), 0.24);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+/* ===== Fluid Section Typography ===== */
+.section-heading {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.section-subheading {
+  color: var(--color-muted-text);
+  font-size: clamp(0.975rem, 1.3vw, 1.125rem);
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+/* ===== Pill / Tag Styles ===== */
+.ocean-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background-color: var(--color-primary-light);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease;
+  will-change: transform;
+}
+
+.ocean-tag:hover {
+  border-color: var(--color-secondary);
+  transform: scale(1.05);
+}
+
+/* ===== Soft Desktop Sky Cursor Glow ===== */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--ocean-secondary-rgb), 0.16) 0%,
+    rgba(var(--ocean-primary-rgb), 0.06) 45%,
+    transparent 72%
+  );
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 1;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+/* ===== Project Card Spotlight ===== */
+.project-spotlight {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--ocean-secondary-rgb), 0.16),
+    rgba(var(--ocean-primary-rgb), 0.05) 45%,
+    transparent 75%
+  );
+}
+
+/* ===== Section Overflow Fix ===== */
+section {
+  overflow-x: clip;
+}
+
+/* ===== Reduced Motion Support ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ocean-card:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .ocean-tag:hover {
+    transform: none;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+}
